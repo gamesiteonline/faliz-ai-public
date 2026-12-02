@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11101A" />
+    <meta name="description" content="Faliz lightweight text-to-text assistant" />
+    <title>Faliz AI — Response core</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail">
+        <div>
+          <div class="brand-lockup" aria-label="Faliz home">
+            <span class="brand-mark"><span></span></span>
+            <span class="wordmark">faliz</span>
+          </div>
+          <p class="rail-kicker">Response core<br />for small channels.</p>
+        </div>
+        <div class="rail-footer">
+          <div class="status-line"><span class="status-dot"></span><span id="health-label">Runtime ready</span></div>
+          <span class="version-label">v1.0 · Faliz AI</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">FALIZ / PLAYGROUND</p>
+            <h1>Ask Faliz anything.</h1>
+          </div>
+          <div class="topbar-meta">
+            <span class="pulse"></span>
+            <label class="mode-label" for="mode-select">MODE</label>
+            <select id="mode-select" aria-label="Faliz connection mode">
+              <option value="auto">Auto · hybrid</option>
+              <option value="offline">Offline · local only</option>
+              <option value="cloud">Cloud · remote</option>
+            </select>
+            <button class="text-button" id="export-chat" type="button">Export</button>
+            <button class="text-button danger-button" id="clear-chat" type="button">Clear</button>
+          </div>
+        </header>
+
+        <section class="conversation-panel" aria-live="polite">
+          <div class="conversation-intro" id="empty-state">
+            <div class="intro-orbit"><span></span></div>
+            <p class="eyebrow">A quieter kind of assistant</p>
+            <h2>Clear answers,<br /><em>less noise.</em></h2>
+            <p class="intro-copy">Send a message to test Faliz's response style before you connect your WhatsApp bot.</p>
+          </div>
+          <div class="messages" id="messages"></div>
+        </section>
+
+        <section class="composer-wrap">
+          <form class="composer" id="composer">
+            <label class="sr-only" for="prompt">Message Faliz</label>
+            <textarea id="prompt" rows="1" maxlength="8000" placeholder="Write a message for Faliz…" autocomplete="off"></textarea>
+            <div class="composer-bar">
+              <span class="composer-hint">Enter to send · Shift + Enter for a new line</span>
+              <button class="send-button" id="send-button" type="submit"><span>Send</span><span class="send-arrow">↗</span></button>
+            </div>
+          </form>
+          <p class="privacy-note">Your prompt is processed according to the selected Faliz mode.</p>
+        </section>
+      </main>
+
+      <aside class="details-panel">
+        <div class="details-heading">
+          <p class="eyebrow">BUILT TO CONNECT</p>
+          <h2>One endpoint.<br /><span>Any channel.</span></h2>
+        </div>
+        <div class="detail-block">
+          <p class="detail-label">Current model</p>
+            <p class="detail-value">Faliz AI <span class="live-badge">LIVE</span></p>
+          <p class="detail-copy">A lightweight adapter with a clear path to a custom or self-hosted checkpoint.</p>
+        </div>
+        <div class="detail-block api-block">
+          <div class="detail-row"><p class="detail-label">API endpoint</p><button class="copy-button" id="copy-endpoint" type="button">Copy</button></div>
+          <code>POST /api/generate</code>
+          <p class="detail-copy">Send a prompt and optional conversation history. The same contract can sit behind your WhatsApp webhook.</p>
+        </div>
+        <div class="detail-block readiness-block">
+          <p class="detail-label">Ready for</p>
+          <div class="chip-row"><span>WhatsApp</span><span>Webhooks</span><span>Custom model</span></div>
+        </div>
+        <div class="details-footer">Designed for useful replies<br />at the speed of a message.</div>
+      </aside>
+    </div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
