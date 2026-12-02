@@ -6,7 +6,7 @@ Faliz AI is a lightweight local text-to-text assistant created by **Fahad Mohame
 
 Download the latest model package from the repository Releases page or use the direct package below:
 
-[Download Faliz AI 0.5B](https://github.com/gamesiteonline/faliz-ai/releases/latest)
+[Download Faliz AI 0.5B](https://github.com/gamesiteonline/faliz-ai-public/releases/latest)
 
 The package contains the GGUF weights, Ollama model file, checksum, and usage instructions.
 

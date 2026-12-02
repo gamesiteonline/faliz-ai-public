@@ -6,7 +6,7 @@ Faliz AI 0.5B is a downloadable local text-to-text model created by **Fahad Moha
 
 Download the latest Faliz AI package from:
 
-https://github.com/gamesiteonline/faliz-ai/releases/latest
+https://github.com/gamesiteonline/faliz-ai-public/releases/latest
 
 ## Use with Ollama
 

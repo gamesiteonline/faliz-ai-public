@@ -1,3 +1,3 @@
 export default {
-  logoUrl: "https://raw.githubusercontent.com/gamesiteonline/faliz-ai/main/faliz-logo.svg"
+  logoUrl: "https://raw.githubusercontent.com/gamesiteonline/faliz-ai-public/main/faliz-logo.svg"
 };
