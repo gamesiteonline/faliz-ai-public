@@ -2,7 +2,7 @@
 
 Faliz AI is a lightweight local text-to-text assistant created by **Fahad Mohamed**. It supports Ollama and llama.cpp and is designed for offline conversations, WhatsApp bots, and local network use.
 
-**Website:** Vercel deployment target (the repository is Vercel-ready).
+**Website:** [faliz-github.vercel.app](https://faliz-github.vercel.app)
 
 ## Download the model
 
