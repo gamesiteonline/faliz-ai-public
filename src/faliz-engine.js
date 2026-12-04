@@ -55,8 +55,8 @@ export function validateGenerationInput(body = {}) {
 }
 
 export async function generateFalizReply({ prompt, messages = [], maxTokens }) {
-  const apiUrl = process.env.FALIZ_CLOUD_API_URL || process.env.MANUS_API_URL;
-  const apiKey = process.env.FALIZ_CLOUD_API_KEY || process.env.MANUS_API_KEY;
+  const apiUrl = process.env.FALIZ_CLOUD_API_URL;
+  const apiKey = process.env.FALIZ_CLOUD_API_KEY;
 
   if (!apiUrl || !apiKey) {
     const error = new Error("Faliz model service is not configured");

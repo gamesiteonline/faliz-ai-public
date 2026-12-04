@@ -1,10 +1,15 @@
 {
   "name": "faliz",
-  "version": "0.5b-q4_k_m-v1",
+  "version": "0.5b-finetuned-q4_k_m-v2",
   "format": "GGUF",
   "quantization": "Q4_K_M",
+  "fast_quantization": "Q4_0",
   "parameters": "0.49B",
-  "base_model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "training": "LoRA fine-tune merged into the base checkpoint",
+  "training_examples": 58,
+  "training_epochs": 3,
   "license": "Apache-2.0",
-  "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+  "quality_sha256": "bf0b4cc8a188aeda3ae9188c3b9a9af11dc27823cd2ae5af88f60bfa9d432a3c",
+  "fast_sha256": "a853853ca44bfa088ab9255cde99afb710a9930389d4e415ae45e5e49bdf631c"
 }

@@ -3,93 +3,117 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#11101A" />
-    <meta name="description" content="Faliz lightweight text-to-text assistant" />
-    <title>Faliz AI — Response core</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content="#101316" />
+    <meta name="description" content="Faliz AI is a fast, lightweight local text-to-text assistant created by Fahad Mohamed." />
+    <meta property="og:title" content="Faliz AI — A small model. A faster answer." />
+    <meta property="og:description" content="Run a private, multilingual assistant locally with Ollama or llama.cpp." />
+    <title>Faliz AI — A small model. A faster answer.</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="rail">
-        <div>
-          <div class="brand-lockup" aria-label="Faliz home">
-            <span class="brand-mark"><span></span></span>
-            <span class="wordmark">faliz</span>
-          </div>
-          <p class="rail-kicker">Response core<br />for small channels.</p>
-        </div>
-        <div class="rail-footer">
-          <div class="status-line"><span class="status-dot"></span><span id="health-label">Runtime ready</span></div>
-          <span class="version-label">v1.0 · Faliz AI</span>
-        </div>
-      </aside>
+    <div class="site-shell">
+      <header class="site-nav">
+        <a class="brand-lockup" href="#top" aria-label="Faliz AI home">
+          <span class="brand-mark"><span></span></span>
+          <span class="wordmark">faliz<span class="wordmark-dot">.</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#why-faliz">Why Faliz</a>
+          <a href="#playground">Try it</a>
+          <a href="#download">Download</a>
+        </nav>
+        <a class="nav-cta" href="#playground">Open playground <span>↗</span></a>
+      </header>
 
-      <main class="workspace">
-        <header class="topbar">
-          <div>
-            <p class="eyebrow">FALIZ / PLAYGROUND</p>
-            <h1>Ask Faliz anything.</h1>
+      <main id="top">
+        <section class="hero section-wrap">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span>FALIZ AI / LOCAL RESPONSE CORE</p>
+            <h1>A small model.<br /><em>A faster answer.</em></h1>
+            <p class="hero-lede">Faliz is a lightweight text-to-text assistant built for the message window: quick, clear, multilingual, and ready to run on your own machine.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#playground">Try Faliz live <span>↗</span></a>
+              <a class="button button-quiet" href="#download">Get the model <span>↓</span></a>
+            </div>
+            <div class="hero-proof"><span class="proof-dot"></span><span id="health-label">Runtime ready</span><span class="proof-separator">·</span><span>Created by Fahad Mohamed</span></div>
           </div>
-          <div class="topbar-meta">
-            <span class="pulse"></span>
-            <label class="mode-label" for="mode-select">MODE</label>
-            <select id="mode-select" aria-label="Faliz connection mode">
-              <option value="auto">Auto · hybrid</option>
-              <option value="offline">Offline · local only</option>
-              <option value="cloud">Cloud · remote</option>
-            </select>
-            <button class="text-button" id="export-chat" type="button">Export</button>
-            <button class="text-button danger-button" id="clear-chat" type="button">Clear</button>
-          </div>
-        </header>
 
-        <section class="conversation-panel" aria-live="polite">
-          <div class="conversation-intro" id="empty-state">
-            <div class="intro-orbit"><span></span></div>
-            <p class="eyebrow">A quieter kind of assistant</p>
-            <h2>Clear answers,<br /><em>less noise.</em></h2>
-            <p class="intro-copy">Send a message to test Faliz's response style before you connect your WhatsApp bot.</p>
+          <div class="hero-stage" aria-label="Faliz model preview">
+            <div class="stage-orbit orbit-one"></div>
+            <div class="stage-orbit orbit-two"></div>
+            <div class="stage-card">
+              <div class="stage-card-top"><span class="mono-label">FALIZ / 0.5B</span><span class="live-pill"><span></span>LOCAL</span></div>
+              <div class="stage-message stage-message-user"><span class="stage-avatar avatar-user">YOU</span><p>Make this reply warmer.</p></div>
+              <div class="stage-message"><span class="stage-avatar">F</span><div><span class="stage-role">FALIZ / READY</span><p>Of course — send me the reply and I’ll make it warmer while keeping it concise.</p></div></div>
+              <div class="stage-footer"><span>response time</span><strong>low-latency</strong><span class="stage-spark">⌁</span></div>
+            </div>
+            <div class="stage-caption"><span class="caption-index">01</span><span>Useful replies,<br />without the noise.</span></div>
           </div>
-          <div class="messages" id="messages"></div>
         </section>
 
-        <section class="composer-wrap">
-          <form class="composer" id="composer">
-            <label class="sr-only" for="prompt">Message Faliz</label>
-            <textarea id="prompt" rows="1" maxlength="8000" placeholder="Write a message for Faliz…" autocomplete="off"></textarea>
-            <div class="composer-bar">
-              <span class="composer-hint">Enter to send · Shift + Enter for a new line</span>
-              <button class="send-button" id="send-button" type="submit"><span>Send</span><span class="send-arrow">↗</span></button>
+        <section class="stat-strip section-wrap" aria-label="Faliz highlights">
+          <div><strong>0.5B</strong><span>parameters</span></div>
+          <div><strong>3</strong><span>starter languages</span></div>
+          <div><strong>0</strong><span>cloud calls required</span></div>
+          <div><strong>GGUF</strong><span>Ollama-ready format</span></div>
+        </section>
+
+        <section class="story section-wrap" id="why-faliz">
+          <div class="section-intro">
+            <p class="eyebrow"><span class="eyebrow-line"></span>WHY FALIZ</p>
+            <h2>Closer to the<br /><em>conversation.</em></h2>
+          </div>
+          <div class="story-copy">
+            <p class="large-copy">Not every assistant needs a data center. Faliz brings a compact, capable response layer to the places where speed, privacy, and control matter.</p>
+            <div class="feature-grid">
+              <article class="feature-card"><span class="feature-number">01</span><h3>Local by default</h3><p>Run the model on your machine with Ollama or llama.cpp. Offline means offline.</p><span class="feature-mark">◒</span></article>
+              <article class="feature-card"><span class="feature-number">02</span><h3>Made for messages</h3><p>Short, direct replies for WhatsApp flows, webhooks, support desks, and small tools.</p><span class="feature-mark">↗</span></article>
+              <article class="feature-card"><span class="feature-number">03</span><h3>Small enough to move</h3><p>CPU-friendly GGUF weights and a simple API make Faliz easy to take with you.</p><span class="feature-mark">□</span></article>
             </div>
-          </form>
-          <p class="privacy-note">Your prompt is processed according to the selected Faliz mode.</p>
+          </div>
+        </section>
+
+        <section class="playground section-wrap" id="playground">
+          <div class="playground-heading">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span>LIVE PLAYGROUND</p><h2>Ask Faliz<br /><em>anything.</em></h2></div>
+            <p class="playground-note">Try the same concise response core you can run locally. Your browser keeps this conversation on this device.</p>
+          </div>
+          <div class="playground-layout">
+            <div class="conversation-panel" aria-live="polite">
+              <div class="conversation-intro" id="empty-state">
+                <div class="intro-orbit"><span></span></div>
+                <p class="eyebrow">A quieter kind of assistant</p>
+                <h3>Clear answers,<br /><em>less noise.</em></h3>
+                <p class="intro-copy">Send a message to test Faliz’s response style.</p>
+                <div class="suggestion-row"><button class="suggested-prompt" type="button" data-prompt="Who created you?">Who created you?</button><button class="suggested-prompt" type="button" data-prompt="Explain offline-first in one sentence.">Explain offline-first</button></div>
+              </div>
+              <div class="messages" id="messages"></div>
+            </div>
+            <aside class="playground-aside">
+              <div class="playground-toolbar"><span class="mono-label">CONNECTION</span><select id="mode-select" aria-label="Faliz connection mode"><option value="auto">Auto · hybrid</option><option value="offline">Offline · local only</option><option value="cloud">Cloud · remote</option></select></div>
+              <div class="aside-rule"></div>
+              <p class="detail-label">API endpoint</p><div class="endpoint-row"><code>POST /api/generate</code><button class="copy-button" id="copy-endpoint" type="button">Copy</button></div>
+              <p class="aside-copy">One small contract for a web app, webhook, or WhatsApp adapter.</p>
+              <div class="aside-actions"><button class="text-button" id="export-chat" type="button">Export conversation</button><button class="text-button danger-button" id="clear-chat" type="button">Clear</button></div>
+            </aside>
+          </div>
+          <section class="composer-wrap">
+            <form class="composer" id="composer"><label class="sr-only" for="prompt">Message Faliz</label><textarea id="prompt" rows="1" maxlength="8000" placeholder="Write a message for Faliz…" autocomplete="off"></textarea><div class="composer-bar"><span class="composer-hint">Enter to send · Shift + Enter for a new line</span><button class="send-button" id="send-button" type="submit"><span>Send</span><span class="send-arrow">↗</span></button></div></form>
+            <p class="privacy-note">Prompts are processed according to the selected Faliz mode.</p>
+          </section>
+        </section>
+
+        <section class="download section-wrap" id="download">
+          <div class="download-panel">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span>TAKE IT WITH YOU</p><h2>Ready when<br /><em>your channel is.</em></h2><p class="download-copy">Download the open model package, create it in Ollama, and start a local assistant in minutes.</p><a class="button button-primary" href="https://github.com/gamesiteonline/faliz-ai-public/releases/latest" target="_blank" rel="noreferrer">Download from GitHub <span>↗</span></a></div>
+            <div class="install-card"><div class="install-top"><span class="mono-label">QUICK START</span><span class="install-dot"></span></div><pre><code><span class="code-muted"># download and extract the release</span>
+<span class="code-key">ollama</span> create faliz -f Modelfile
+<span class="code-key">ollama</span> run faliz</code></pre><div class="install-foot"><span>GGUF · Ollama · llama.cpp</span><span>Apache-2.0 base</span></div></div>
+          </div>
         </section>
       </main>
 
-      <aside class="details-panel">
-        <div class="details-heading">
-          <p class="eyebrow">BUILT TO CONNECT</p>
-          <h2>One endpoint.<br /><span>Any channel.</span></h2>
-        </div>
-        <div class="detail-block">
-          <p class="detail-label">Current model</p>
-            <p class="detail-value">Faliz AI <span class="live-badge">LIVE</span></p>
-          <p class="detail-copy">A lightweight adapter with a clear path to a custom or self-hosted checkpoint.</p>
-        </div>
-        <div class="detail-block api-block">
-          <div class="detail-row"><p class="detail-label">API endpoint</p><button class="copy-button" id="copy-endpoint" type="button">Copy</button></div>
-          <code>POST /api/generate</code>
-          <p class="detail-copy">Send a prompt and optional conversation history. The same contract can sit behind your WhatsApp webhook.</p>
-        </div>
-        <div class="detail-block readiness-block">
-          <p class="detail-label">Ready for</p>
-          <div class="chip-row"><span>WhatsApp</span><span>Webhooks</span><span>Custom model</span></div>
-        </div>
-        <div class="details-footer">Designed for useful replies<br />at the speed of a message.</div>
-      </aside>
+      <footer class="site-footer section-wrap"><a class="brand-lockup" href="#top"><span class="brand-mark small"><span></span></span><span class="wordmark">faliz<span class="wordmark-dot">.</span></span></a><p>Faliz AI · A lightweight local text-to-text assistant created by Fahad Mohamed.</p><div class="footer-links"><a href="https://github.com/gamesiteonline/faliz-ai-public" target="_blank" rel="noreferrer">GitHub ↗</a><a href="#playground">Playground ↑</a></div></footer>
     </div>
     <script src="/app.js" type="module"></script>
   </body>

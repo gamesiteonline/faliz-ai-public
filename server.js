@@ -69,6 +69,11 @@ app.use((req, res, next) => {
   return next();
 });
 
-app.listen(port, "0.0.0.0", () => {
-  console.log(`Faliz listening on 0.0.0.0:${port}`);
-});
+export { app };
+export default app;
+
+if (!process.env.VERCEL) {
+  app.listen(port, "0.0.0.0", () => {
+    console.log(`Faliz listening on 0.0.0.0:${port}`);
+  });
+}

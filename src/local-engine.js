@@ -44,7 +44,14 @@ async function generateWithOllama({ baseUrl, model, systemPrompt, prompt, messag
       model,
       stream: false,
       messages: localMessages({ systemPrompt, prompt, messages }),
-      options: { num_predict: maxTokens },
+      options: {
+        num_predict: Math.min(maxTokens, 256),
+        num_ctx: 2048,
+        num_batch: 512,
+        temperature: 0.2,
+        top_p: 0.9,
+      },
+      keep_alive: "10m",
     }),
   });
 
