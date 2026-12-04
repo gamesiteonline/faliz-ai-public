@@ -7,8 +7,7 @@ Reply directly and naturally. Prefer concise plain-text answers that are easy to
 
 function hasCloudRuntime() {
   const apiUrl = process.env.FALIZ_CLOUD_API_URL;
-  const apiKey = process.env.FALIZ_CLOUD_API_KEY;
-  return Boolean(apiUrl && apiKey);
+  return Boolean(apiUrl);
 }
 
 async function generateWithAvailableRuntime(input) {

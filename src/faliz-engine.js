@@ -55,10 +55,10 @@ export function validateGenerationInput(body = {}) {
 }
 
 export async function generateFalizReply({ prompt, messages = [], maxTokens }) {
-  const apiUrl = process.env.FALIZ_CLOUD_API_URL;
-  const apiKey = process.env.FALIZ_CLOUD_API_KEY;
+  const apiUrl = process.env.FALIZ_CLOUD_API_URL || process.env.MANUS_API_URL;
+  const apiKey = process.env.FALIZ_CLOUD_API_KEY || process.env.MANUS_API_KEY;
 
-  if (!apiUrl || !apiKey) {
+  if (!apiUrl) {
     const error = new Error("Faliz model service is not configured");
     error.code = "MODEL_NOT_CONFIGURED";
     throw error;
@@ -80,7 +80,7 @@ export async function generateFalizReply({ prompt, messages = [], maxTokens }) {
     const response = await fetch(`${apiUrl.replace(/\/$/, "")}/v1/chat/completions`, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${apiKey}`,
+        ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
