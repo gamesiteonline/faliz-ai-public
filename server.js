@@ -31,9 +31,7 @@ app.post("/api/generate", async (req, res) => {
     if (error.code === "MODEL_NOT_CONFIGURED" || error.code === "LOCAL_ENGINE_UNAVAILABLE") {
       return res.status(503).json({
         ok: false,
-        error: error.code === "LOCAL_ENGINE_UNAVAILABLE"
-          ? "No local Faliz engine is available. Start Ollama or llama.cpp, then retry."
-          : "Faliz cloud model service is not configured yet",
+        error: "Faliz is temporarily unavailable. Please retry in a moment.",
       });
     }
 

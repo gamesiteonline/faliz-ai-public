@@ -8,6 +8,7 @@ const healthLabel = document.querySelector("#health-label");
 const modeSelect = document.querySelector("#mode-select");
 const exportChat = document.querySelector("#export-chat");
 const clearChat = document.querySelector("#clear-chat");
+const suggestedPrompts = document.querySelectorAll(".suggested-prompt");
 
 let conversation = JSON.parse(localStorage.getItem("faliz.conversation") || "[]");
 modeSelect.value = localStorage.getItem("faliz.mode") || "auto";
@@ -88,7 +89,9 @@ async function sendPrompt(event) {
       return;
     }
 
-    const sourceLabel = payload.source === "local" ? "Faliz · local" : payload.source === "cloud" ? "Faliz · cloud" : "Faliz";
+    const sourceLabel = payload.fallback
+      ? "Faliz · local fallback"
+      : payload.source === "local" ? "Faliz · local" : payload.source === "cloud" ? "Faliz · cloud" : "Faliz";
     const responseMessage = addMessage("assistant", payload.text);
     responseMessage.querySelector(".message-role").textContent = sourceLabel;
     conversation.push({ role: "assistant", content: payload.text });
@@ -112,6 +115,14 @@ promptInput.addEventListener("keydown", (event) => {
 });
 composer.addEventListener("submit", sendPrompt);
 modeSelect.addEventListener("change", () => localStorage.setItem("faliz.mode", modeSelect.value));
+
+suggestedPrompts.forEach((button) => {
+  button.addEventListener("click", () => {
+    promptInput.value = button.dataset.prompt || "";
+    resizeInput();
+    promptInput.focus();
+  });
+});
 
 clearChat.addEventListener("click", () => {
   conversation = [];
