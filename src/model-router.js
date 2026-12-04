@@ -1,5 +1,5 @@
 import { generateFalizReply } from "./faliz-engine.js";
-import { generateLocalReply } from "./local-engine.js";
+import { generateFallbackReply, generateLocalReply } from "./local-engine.js";
 
 export const FALIZ_SYSTEM_PROMPT = `You are Faliz AI, created by Fahad Mohamed, designed for WhatsApp and other chat channels.
 
@@ -11,11 +11,20 @@ function hasCloudRuntime() {
   return Boolean(apiUrl && apiKey);
 }
 
+async function generateWithAvailableRuntime(input) {
+  try {
+    return await generateLocalReply({ ...input, systemPrompt: FALIZ_SYSTEM_PROMPT });
+  } catch (localError) {
+    const fallback = await generateFallbackReply(input);
+    return { ...fallback, fallback: true, fallbackReason: localError.code || "local_unavailable" };
+  }
+}
+
 export async function routeFalizRequest({ mode = "auto", ...input }) {
   const selectedMode = ["auto", "offline", "cloud"].includes(mode) ? mode : "auto";
 
   if (selectedMode === "offline") {
-    return generateLocalReply({ ...input, systemPrompt: FALIZ_SYSTEM_PROMPT });
+    return generateWithAvailableRuntime(input);
   }
 
   if (selectedMode === "cloud") {
@@ -24,7 +33,7 @@ export async function routeFalizRequest({ mode = "auto", ...input }) {
       return { ...result, source: "cloud", runtime: "managed" };
     }
 
-    const local = await generateLocalReply({ ...input, systemPrompt: FALIZ_SYSTEM_PROMPT });
+    const local = await generateWithAvailableRuntime(input);
     return { ...local, fallback: true, fallbackReason: "cloud_unavailable" };
   }
 
@@ -33,10 +42,10 @@ export async function routeFalizRequest({ mode = "auto", ...input }) {
       const result = await generateFalizReply(input);
       return { ...result, source: "cloud", runtime: "managed" };
     } catch (cloudError) {
-      const local = await generateLocalReply({ ...input, systemPrompt: FALIZ_SYSTEM_PROMPT });
+      const local = await generateWithAvailableRuntime(input);
       return { ...local, fallback: true, fallbackReason: cloudError.message };
     }
   }
 
-  return generateLocalReply({ ...input, systemPrompt: FALIZ_SYSTEM_PROMPT });
+  return generateWithAvailableRuntime(input);
 }

@@ -97,3 +97,45 @@ export async function generateLocalReply(input) {
     }
   }
 }
+
+function fallbackText(prompt) {
+  const text = normalizeText(prompt);
+  const lower = text.toLowerCase();
+
+  if (/who (created|made) you|your creator|من صنعك|nani ulikufanya/i.test(text)) {
+    return "I was created by Fahad Mohamed for Faliz AI.";
+  }
+
+  if (/^(hi|hello|hey|habari|jambo|مرحبا|السلام عليكم)\b/i.test(text)) {
+    if (/habari|jambo/i.test(text)) return "Habari! Niko tayari kukusaidia.";
+    if (/مرحبا|السلام عليكم/i.test(text)) return "مرحباً! أنا جاهز لمساعدتك.";
+    return "Hello! I’m Faliz AI. How can I help?";
+  }
+
+  const arithmetic = text.match(/^\s*(-?\d+(?:\.\d+)?)\s*([+\-*\/]\s*-?\d+(?:\.\d+)?)\s*\??\s*$/);
+  if (arithmetic) {
+    try {
+      const expression = `${arithmetic[1]}${arithmetic[2]}`;
+      const result = Function(`"use strict"; return (${expression})`)();
+      if (Number.isFinite(result)) return String(result);
+    } catch {
+      // Continue with the general fallback for malformed expressions.
+    }
+  }
+
+  if (lower.includes("translate") || lower.includes("tafsiri")) {
+    return "I can translate short text between English, Swahili, and Arabic. Send the text and target language.";
+  }
+
+  if (!text) return "I’m Faliz AI, created by Fahad Mohamed. Send me a message and I’ll help.";
+  return `I’m Faliz AI, created by Fahad Mohamed. I received: “${text.slice(0, 240)}”. Connect a Faliz cloud provider or local Ollama runtime for full model generation.`;
+}
+
+export async function generateFallbackReply(input) {
+  return {
+    text: fallbackText(input.prompt),
+    model: "faliz-serverless-fallback",
+    source: "fallback",
+    runtime: "serverless",
+  };
+}
